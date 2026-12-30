@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>luca amadi — TNP</title>
-<meta name="description" content="TNP, by Luca Amadi.">
+<title>luca amadi — TNP raw</title>
+<meta name="description" content="TNP raw, by Luca Amadi.">
 <style>
   /* Carton goes in fonts/ once it arrives; until then the fallback shows. */
   @font-face {
@@ -48,14 +48,6 @@
     margin-left: -.06em;
   }
 
-  .cover {
-    display: block;
-    width: min(340px, 62vw);
-    margin: 7vh 0 0 21vw;
-    transform: rotate(.6deg);
-  }
-  .cover:not([src]) { display: none; }
-
   .track {
     margin: 6vh 0 0 27vw;
     max-width: 260px;
@@ -91,7 +83,6 @@
 
   @media (max-width: 600px) {
     main { padding: 9vh 0 0 7vw; }
-    .cover { margin-left: 9vw; }
     .track { margin-left: 15vw; }
   }
 </style>
@@ -100,11 +91,9 @@
 <main>
   <h1>luca amadi</h1>
 
-  <img class="cover" alt="TNP cover">
-
   <div class="track">
-    <p class="title">tnp</p>
-    <button type="button" aria-label="Play TNP">play</button>
+    <p class="title">TNP raw</p>
+    <button type="button" aria-label="Play TNP raw">play</button>
     <div class="bar" role="slider" aria-label="Seek" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" tabindex="0"><span></span></div>
     <p class="time">0:00 / 2:17</p>
   </div>
@@ -130,8 +119,8 @@
   }
 
   btn.addEventListener("click", () => audio.paused ? audio.play() : audio.pause());
-  audio.addEventListener("play", () => { btn.textContent = "pause"; btn.setAttribute("aria-label", "Pause TNP"); });
-  audio.addEventListener("pause", () => { btn.textContent = "play"; btn.setAttribute("aria-label", "Play TNP"); });
+  audio.addEventListener("play", () => { btn.textContent = "pause"; btn.setAttribute("aria-label", "Pause TNP raw"); });
+  audio.addEventListener("pause", () => { btn.textContent = "play"; btn.setAttribute("aria-label", "Play TNP raw"); });
   audio.addEventListener("ended", () => { audio.currentTime = 0; render(); });
   audio.addEventListener("timeupdate", render);
   audio.addEventListener("loadedmetadata", render);
